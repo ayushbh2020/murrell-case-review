@@ -1,8 +1,8 @@
 # Murrell case records
 
-Start with the [one-page Gordon summary](Gordon%20case%20at%20a%20glance.pdf). The [timeline](Gordon%20case%20timeline.md) links each event to its source. The [three-county index](Three-county%20case%20index.md) covers all 52 case numbers.
+Start with the [one-page Gordon summary](Gordon%20case%20at%20a%20glance.pdf). The [timeline](Gordon%20case%20timeline.md) links each event to its source. The [three-county index](Three-county%20case%20index.md) covers 70 trial court case numbers. The [business and name search results](Case%20searches%20-%20business%20and%20personal%20names.md) show who filed each case. The [San Bernardino download list](Cases/San%20Bernardino/Court%20downloads.md) links to all 158 court document entries and marks the partial copies.
 
-[Proof of service in the other cases](Proof%20of%20service%20in%20the%20other%20cases.md) compares named servers and hearing dates across the remaining 50 cases.
+[Proof of service in the other cases](Proof%20of%20service%20in%20the%20other%20cases.md) compares named servers and hearing dates in the original 50 other cases and covers the additional family and Morgan cases.
 
 ## Gordon’s two cases
 
