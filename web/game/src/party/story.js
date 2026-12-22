@@ -358,7 +358,7 @@ export const beats = {
   ],
   tally: [
     9,
-    'EcoBoom · November 2024',
+    'Jeff’s account · November 2024',
     'Add up Jeff’s claim',
     'Drag each slip to the counter or tap it to see why Jeff included it.',
     'Add all three',

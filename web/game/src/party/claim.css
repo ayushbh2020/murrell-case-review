@@ -12,6 +12,19 @@
 #hud[data-scene='tally'] #cue p {
   min-height: 3.93em;
 }
+#hud[data-scene='tally'] #cue p span {
+  display: block;
+  text-wrap: balance;
+}
+#hud[data-scene='tally'] #cue p strong {
+  color: var(--sun);
+}
+#hud[data-scene='tally'] #cue p span + span {
+  margin-top: 0.45em;
+}
+#hud[data-scene='tally'] #cue p span + span strong {
+  color: var(--aqua);
+}
 #claimDesk {
   align-self: center;
   width: min(92vw, 58vh, 547px);

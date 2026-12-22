@@ -9,8 +9,11 @@ const charges = [
   [
     'PayPal refund request',
     236900,
-    'The refund request',
-    'Someone tried to get $2,369 back through PayPal. Jeff says the work they wanted was never part of the deal.',
+    'Why Jeff wants $2,369',
+    [
+      ['The customer', 'asked PayPal for $2,369 back over work they said was missing.'],
+      ['Jeff', 'says EcoBoom never promised that work. He included the $2,369 in his lawsuit.'],
+    ],
   ],
   [
     'Equipment repair',
@@ -47,8 +50,20 @@ export function claimDesk(bar, sound, reduce) {
     const complete = selected.size === charges.length
     const [, , title, explanation] = charges[index] ?? []
     bar.querySelector('#cue h1').textContent = title ?? 'Three parts of the claim'
-    bar.querySelector('#cue p').textContent =
-      explanation ?? 'Jeff included the unpaid bill, the PayPal refund request and repairs. Tap a slip for details.'
+    const caption = bar.querySelector('#cue p')
+    if (Array.isArray(explanation)) {
+      caption.replaceChildren(
+        ...explanation.map(([who, text]) => {
+          const line = document.createElement('span')
+          const subject = document.createElement('strong')
+          subject.textContent = who
+          line.append(subject, ' ' + text)
+          return line
+        }),
+      )
+    } else {
+      caption.textContent = explanation ?? 'Jeff wants $7,202.13 in all. Tap a slip to see why.'
+    }
     if (complete) {
       const next = bar.querySelector('[data-cue=advance]')
       next.firstChild.textContent = next.title = 'Go to court'

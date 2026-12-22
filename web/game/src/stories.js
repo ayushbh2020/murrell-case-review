@@ -216,7 +216,7 @@ export const moments = {
   SCMB2400160: [
     [
       'Nov 2024',
-      'Jeff and EcoBoom ask for $2,133.13 on an overdue bill, $2,369 over a PayPal refund request and $2,700 for repairs.',
+      'Jeff and EcoBoom want $2,133.13 for an unpaid bill, $2,700 for repairs and the $2,369 a customer asked PayPal to refund.',
     ],
     ['Dec 2024', 'Jeff speaks for EcoBoom at the hearing. Both sides testify.'],
     ['Jan 2025', 'Friends of Tzedek wins. Jeff and EcoBoom get $0.'],

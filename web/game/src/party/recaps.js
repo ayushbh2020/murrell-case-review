@@ -116,7 +116,7 @@ const summaries = {
   '23STCV28322':
     'Jeffrey Murrell sues financial and estate advisers over their work. He drops his claims in December 2025.',
   SCMB2400160:
-    'Jeff and EcoBoom sue Friends of Tzedek for $7,202.13. Someone tried to get $2,369 back through PayPal. Jeff says the work they wanted was never part of the deal. Friends of Tzedek wins. Jeff and EcoBoom get $0.',
+    'Jeff and EcoBoom sue Friends of Tzedek for $7,202.13. A customer asked PayPal for $2,369 back. Jeff says EcoBoom never promised the work in question, so he included that amount in the lawsuit. Friends of Tzedek wins. Jeff and EcoBoom get $0.',
   SCMB2400161:
     'Jeff asks James Howe for $5,000 over a lien. Neither shows up and the judge dismisses the claim.',
   FAMMB2400547: 'Murrell asks for protection. After a hearing, the judge denies the request.',
