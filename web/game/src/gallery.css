@@ -1,0 +1,625 @@
+/* The same switch takes the player between the episode list and the streets. */
+#chooseMode {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: 3px;
+  padding: 5px;
+  background: #0b1926ed;
+  border-radius: 16px;
+  box-shadow: 0 3px 0 #071420a6;
+  border: 1px solid #647a892f;
+  pointer-events: auto;
+}
+#chooseMode a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 39px;
+  padding: 0 15px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 11px;
+  white-space: nowrap;
+}
+#chooseMode [aria-current] {
+  background: var(--gold);
+  color: var(--deep);
+}
+#hud #chooseMode {
+  position: absolute;
+  top: calc(var(--pad) + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+@media (max-width: 1200px) {
+  #tools button span,
+  #tools button kbd {
+    display: none;
+  }
+  #tools button {
+    width: 47px;
+    padding: 0;
+  }
+}
+@media (max-width: 850px) {
+  #hud #chooseMode {
+    top: calc(var(--pad) + 80px);
+  }
+  #hud #chooseMode a {
+    height: 33px;
+    font-size: 14px;
+    padding: 0 12px;
+  }
+  #toast {
+    top: 154px;
+  }
+}
+@media (max-width: 660px) {
+  #hud #chooseMode {
+    top: 77px;
+  }
+  #tools button,
+  #tools button.small {
+    width: 39px;
+  }
+  #toast {
+    top: 128px;
+  }
+}
+@media (max-width: 365px) {
+  #tools button,
+  #tools button.small {
+    width: 32px;
+  }
+}
+@media (max-height: 530px) and (min-width: 550px) {
+  #hud #chooseMode {
+    top: 10px;
+  }
+  #hud #chooseMode a {
+    font-size: 13px;
+    padding: 0 9px;
+  }
+  #tools button.small,
+  #hud #chooseMode svg {
+    display: none;
+  }
+  #tools button {
+    width: 36px;
+    height: 37px;
+  }
+  #tools,
+  #player {
+    top: 11px;
+  }
+  #player {
+    transform: scale(0.74);
+    transform-origin: left top;
+  }
+}
+.browse #play {
+  --gutter: clamp(24px, 5.8vw, 116px);
+  --bg: #0c1723;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  background: var(--bg);
+  color: var(--warm);
+}
+#chooseMode a:not([aria-current]),
+.rewatch,
+.episodeCard {
+  color: var(--warm);
+}
+#chooseMode a:not([aria-current]):hover,
+.rewatch:hover,
+.episodeCard:hover {
+  color: var(--gold);
+}
+.galleryTop {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  padding: calc(15px + env(safe-area-inset-top)) var(--gutter) 15px;
+}
+.galleryTop .cutName {
+  font-size: clamp(23px, 2.25vw, 34px);
+  letter-spacing: 0.012em;
+}
+.galleryTop .cutName i {
+  width: 0.69em;
+  height: 0.85em;
+}
+#startOver {
+  justify-self: end;
+  border-radius: 12px;
+  min-height: 40px;
+  padding: 0 13px;
+  font-size: 14px;
+  font-weight: 800;
+  background: #0f1b28d9;
+  border: 1px solid #ffffff40;
+}
+.browse a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.feature {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: clamp(352px, 48vh, 610px);
+  padding: 33px var(--gutter) 42px;
+  isolation: isolate;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+.cover img {
+  width: 72%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 7%;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+.cover:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--bg), transparent 29%),
+    linear-gradient(90deg, var(--bg) 0%, var(--bg) 28%, #0c1723d9 36%, #0c172334 61%, transparent 86%),
+    linear-gradient(180deg, #0c172320, transparent 20%);
+}
+.featureCopy {
+  width: min(51%, 670px);
+  text-shadow: 0 2px 13px #0d14229c;
+}
+.episodeTag {
+  color: var(--gold);
+  font-weight: 800;
+  font-size: clamp(12px, 1.03vw, 15px);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.episodeTag i {
+  height: 12px;
+  width: 2px;
+  background: #ffcd5688;
+  transform: skewX(-15deg);
+}
+.feature h1 {
+  font-size: clamp(57px, 6.5vw, 105px);
+  line-height: 0.94;
+  margin: 12px 0 18px;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.feature p {
+  font-size: clamp(17px, 1.3vw, 21px);
+  line-height: 1.4;
+  max-width: 25em;
+  color: #dae1e5;
+  text-wrap: pretty;
+}
+.playLinks {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  text-shadow: none;
+}
+.launch {
+  background: var(--gold);
+  border-radius: 12px;
+  padding: 0 23px;
+  height: 51px;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #b87e21;
+  color: #132130;
+}
+.launch:hover,
+.launch:hover:not(:disabled) {
+  color: #0d1a2b;
+  background: #ffdf86;
+}
+.playArrow {
+  display: block;
+  width: 14px;
+  height: 16px;
+  background: currentColor;
+  clip-path: polygon(5% 0%, 100% 50%, 5% 100%);
+}
+.rewatch {
+  font-weight: 800;
+  gap: 7px;
+  min-height: 44px;
+}
+#episodes {
+  scroll-margin-top: 90px;
+  padding: 12px var(--gutter) max(60px, env(safe-area-inset-bottom));
+}
+.shelfTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+.shelfTitle h2 {
+  font-size: clamp(30px, 2.75vw, 44px);
+}
+.shelfTitle span {
+  font-weight: 800;
+  color: #afc0d2;
+  font-size: 17px;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px clamp(15px, 1.65vw, 32px);
+}
+.browse a.episodeCard {
+  display: block;
+  border-radius: 12px;
+}
+.still {
+  border-radius: 13px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 1.83;
+  background: #192e3c;
+}
+.still img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  transition: transform 0.24s;
+}
+.still:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px #fbf6df26;
+  border-radius: inherit;
+}
+.epNumber,
+.watched {
+  position: absolute;
+  left: 11px;
+  top: 11px;
+  border-radius: 7px;
+  background: #0b1726e6;
+  padding: 5px 9px;
+  font: italic 900 19px/1 var(--title);
+  color: var(--warm);
+}
+.watched {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  left: auto;
+  right: 11px;
+  font: 800 13px Barlow;
+  color: var(--aqua);
+}
+.episodeCard[aria-current] .watched {
+  color: #172333;
+  background: var(--gold);
+}
+.episodeCard[aria-current] .still {
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.still .playArrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  clip-path: none;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--deep);
+  box-shadow: 0 2px 18px #08162266;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.still .playArrow:after {
+  content: '';
+  position: absolute;
+  inset: 15px 14px 15px 18px;
+  background: currentColor;
+  clip-path: polygon(5% 0%, 100% 50%, 5% 100%);
+}
+.episodeCard:is(:hover, :focus-visible) .playArrow {
+  opacity: 1;
+}
+.episodeCard:is(:hover, :focus-visible) img {
+  transform: scale(1.052);
+}
+.epLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 12px;
+  gap: 7px;
+}
+.epLine h3 {
+  font-size: clamp(21px, 1.9vw, 32px);
+  line-height: 1.05;
+}
+.epLine span {
+  font-size: 14px;
+  color: #adbdc9;
+  white-space: nowrap;
+  font-weight: 800;
+}
+#resetStory {
+  max-width: min(400px, 90vw);
+  color: var(--warm);
+  background: var(--night);
+  padding: 24px;
+  border: 1px solid #596779;
+  border-radius: 18px;
+}
+#resetStory::backdrop {
+  background: #061320b8;
+  backdrop-filter: blur(6px);
+}
+#resetStory p {
+  margin: 15px 0 23px;
+  color: #d2dce1;
+}
+#resetStory form {
+  display: flex;
+  justify-content: flex-end;
+  gap: 22px;
+}
+#resetStory .launch {
+  height: 43px;
+  font-size: 15px;
+  padding: 0 16px;
+}
+@media (max-width: 1020px) {
+  .shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .featureCopy {
+    width: 58%;
+  }
+  .cover img {
+    width: 77%;
+  }
+  .cover:after {
+    background:
+      linear-gradient(0deg, var(--bg), transparent 30%),
+      linear-gradient(90deg, var(--bg) 23%, #0c1723c2 41%, transparent 86%),
+      linear-gradient(180deg, #0c1723bd, transparent 32%);
+  }
+  .galleryTop {
+    padding-top: 17px;
+  }
+}
+@media (max-width: 740px) {
+  .galleryTop {
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+  }
+  .galleryTop #chooseMode a {
+    height: 33px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+  #startOver {
+    position: static;
+    width: 38px;
+    min-height: 37px;
+    padding: 0;
+  }
+  #startOver span {
+    display: none;
+  }
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .epLine h3 {
+    font-size: 23px;
+  }
+  .feature {
+    min-height: 350px;
+  }
+  .featureCopy {
+    width: 68%;
+  }
+}
+@media (max-width: 580px) {
+  .browse #play {
+    --gutter: clamp(16px, 4.8vw, 28px);
+  }
+  .galleryTop {
+    padding: calc(12px + env(safe-area-inset-top)) var(--gutter) 12px;
+    gap: 6px;
+  }
+  .galleryTop .cutName {
+    font-size: 19px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .galleryTop #chooseMode {
+    padding: 4px;
+    gap: 1px;
+    border-radius: 12px;
+  }
+  .galleryTop #chooseMode a {
+    font-size: 13px;
+    gap: 5px;
+    padding: 0 9px;
+    border-radius: 8px;
+  }
+  .galleryTop #chooseMode svg {
+    display: none;
+  }
+  .cover {
+    height: 70vw;
+  }
+  .cover img {
+    width: 100%;
+    object-position: 50% 23%;
+    height: 100%;
+    top: 0;
+  }
+  .cover:after {
+    background: linear-gradient(180deg, transparent 31%, #0c17233a 51%, var(--bg) 98%);
+  }
+  .feature {
+    padding: 42vw var(--gutter) 18px;
+    min-height: 0;
+  }
+  .featureCopy {
+    width: 100%;
+  }
+  .feature h1 {
+    font-size: clamp(44px, 12.8vw, 67px);
+    margin: 8px 0 11px;
+  }
+  .feature p {
+    font-size: 16px;
+  }
+  .playLinks {
+    margin-top: 19px;
+    gap: 20px;
+  }
+  .launch {
+    height: 46px;
+    font-size: 16px;
+    padding: 0 18px;
+  }
+  .rewatch {
+    font-size: 14px;
+  }
+  .episodeTag {
+    font-size: 11px;
+    letter-spacing: 0.075em;
+    gap: 8px;
+  }
+  #episodes {
+    padding-top: 18px;
+  }
+  .shelfTitle {
+    margin-bottom: 14px;
+  }
+  .shelf {
+    gap: 22px 13px;
+  }
+  .epNumber,
+  .watched {
+    font-size: 14px;
+    left: 6px;
+    top: 6px;
+    padding: 4px 6px;
+    border-radius: 5px;
+  }
+  .watched {
+    left: auto;
+    right: 6px;
+    font-size: 11px;
+  }
+  .still {
+    border-radius: 9px;
+  }
+  .epLine {
+    flex-direction: column;
+    align-items: start;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .epLine h3 {
+    font-size: clamp(19px, 5vw, 25px);
+  }
+  .epLine span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 405px) {
+  .galleryTop #chooseMode a {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .galleryTop #chooseMode svg {
+    display: none;
+  }
+  .galleryTop .cutName {
+    font-size: 17px;
+  }
+  .galleryTop:has(#startOver) .cutName i {
+    display: none;
+  }
+  .playLinks {
+    gap: 14px;
+  }
+  .launch {
+    font-size: 15px;
+    padding: 0 13px;
+  }
+}
+@media (max-width: 350px) {
+  .galleryTop:has(#startOver) .cutName {
+    font-size: 15px;
+  }
+  .galleryTop #chooseMode a {
+    padding: 0 6px;
+  }
+  #startOver {
+    width: 32px;
+    min-height: 34px;
+  }
+  .galleryTop {
+    gap: 4px;
+    padding-inline: 11px;
+  }
+  .featureCopy .playLinks {
+    gap: 10px;
+  }
+  .featureCopy .launch {
+    gap: 7px;
+    padding: 0 11px;
+  }
+  .featureCopy .rewatch {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .still img {
+    transition: none;
+  }
+  .episodeCard:is(:hover, :focus-visible) img {
+    transform: none;
+  }
+}
+
+.browse .sourceNote {
+  margin: 24px auto 0;
+  color: #b2c6ce;
+  font: 600 14px/1.45 Barlow, sans-serif;
+  text-wrap: balance;
+  text-align: center;
+}

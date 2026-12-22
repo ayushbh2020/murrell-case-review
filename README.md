@@ -1,5 +1,7 @@
 # Murrell case review
 
+[Play Paper Trails](https://ayushbh2020.github.io/paper-trails/) · [Explore the timeline](https://ayushbh2020.github.io/murrell-case-review/) · [Website source and build instructions](web/README.md)
+
 This collection brings together records for 70 California trial court case numbers from San Bernardino, Los Angeles, and San Diego counties. It began with two small-claims cases involving Everton Gordon and his restaurant, Kitchen in the Desert.
 
 ## Where to start

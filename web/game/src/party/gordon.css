@@ -1,0 +1,172 @@
+#intermission[aria-label='Compare cases'] {
+  width: min(620px, 94vw);
+  max-width: 94vw;
+}
+.topics,
+.filePair {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.topics {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  background: #090e1d;
+  padding: 5px;
+  border-radius: 12px;
+  margin: 14px auto;
+}
+.topics button {
+  border-radius: 8px;
+  padding: 10px 2px;
+  color: #e2dff4;
+  font-weight: 700;
+  font-size: 15px;
+}
+.topics button[aria-pressed='true'] {
+  color: #182236;
+  background: var(--sun);
+}
+.filePair {
+  margin-top: 18px;
+}
+.filePair article {
+  display: flex;
+  flex-direction: column;
+  background: #f8eed6;
+  color: #242035;
+  border-top: 6px solid #44ceae;
+  border-radius: 6px;
+  padding: 15px;
+}
+.filePair article + article {
+  border-color: #fc9165;
+}
+.filePair small {
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #20584f;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+.filePair article + article small {
+  color: #994932;
+}
+.filePair h3 {
+  font: italic 900 25px/1 var(--title);
+  margin: 7px 0;
+}
+#intermission .filePair p {
+  color: #3e3441;
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+.filePair a {
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  margin-top: auto;
+  color: #242035;
+  padding-top: 10px;
+  border-top: 1px solid #44343a33;
+}
+.filePair a:hover {
+  color: #844321;
+  text-decoration: underline;
+}
+#hud .topics button[aria-pressed='true']:hover {
+  color: #182236;
+}
+#hud.gordon .shotTimeline button {
+  min-width: 0;
+}
+.filePair a svg {
+  vertical-align: middle;
+}
+#hud.gordon #cue h1 {
+  font-size: clamp(30px, 4.25vw, 56px);
+}
+#hud.gordon .playback {
+  width: min(550px, 100%);
+}
+#hud.gordon #cue p {
+  max-width: 653px;
+}
+#hud.gordon .sideAction {
+  white-space: nowrap;
+}
+.gordon .sideAction svg {
+  margin-right: 5px;
+}
+#hud.gordon .movieActions {
+  gap: 14px;
+}
+@media (max-width: 510px) {
+  #hud.gordon #cue h1 {
+    font-size: clamp(26px, 8.2vw, 39px);
+  }
+  #hud.gordon #cue .leadAction {
+    font-size: 14px;
+    padding: 0 10px;
+  }
+  .gordon .sideAction svg {
+    display: none;
+  }
+  .topics {
+    grid-template-columns: 1.19fr 1fr 1.08fr 0.9fr 1.05fr;
+    gap: 1px;
+    padding: 3px;
+  }
+  .topics button {
+    font-size: clamp(11px, 3.32vw, 13px);
+    line-height: 1;
+  }
+  .filePair {
+    gap: 7px;
+  }
+  .filePair article {
+    padding: 10px;
+  }
+  #intermission .filePair p,
+  .filePair a {
+    font-size: 14px;
+  }
+  .filePair h3 {
+    font-size: 21px;
+  }
+  .filePair small {
+    font-size: 11px;
+    min-height: 2.4em;
+  }
+  #intermission[aria-label='Compare cases'] {
+    padding: 13px;
+  }
+  #intermission[aria-label='Compare cases'] .movieActions {
+    gap: 12px;
+  }
+  #intermission[aria-label='Compare cases'] .leadAction {
+    padding: 0 10px;
+  }
+}
+@media (max-height: 620px) {
+  #hud.gordon #cue h1 {
+    font-size: 26px;
+  }
+  #hud.gordon #cue p {
+    min-height: 0;
+  }
+}
+@media (max-height: 460px) {
+  #hud.gordon #cue h1 {
+    font-size: 21px;
+  }
+  #hud.gordon #cue p {
+    font-size: 13px;
+  }
+  #hud.gordon #cue {
+    bottom: 5px;
+  }
+  #hud.gordon .movieTop {
+    top: 7px;
+  }
+}

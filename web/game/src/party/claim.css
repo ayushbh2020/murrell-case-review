@@ -1,0 +1,293 @@
+#hud:is([data-scene='tally'], [data-scene='ecoruling']) {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  padding: calc(var(--inset) + 52px + env(safe-area-inset-top)) 0
+    calc(clamp(24px, 5vh, 68px) + env(safe-area-inset-bottom));
+}
+#hud:is([data-scene='tally'], [data-scene='ecoruling']) #cue {
+  position: static;
+  translate: none;
+}
+#hud[data-scene='tally'] #cue p {
+  min-height: 3.93em;
+}
+#hud #cue:has(.paymentStory) h1 {
+  font-size: min(8.4vw, 46px);
+}
+#cue .paymentStory {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 12px 24px;
+  max-width: 670px;
+  text-align: left;
+  text-wrap: pretty;
+  line-height: 1.25;
+  font-size: clamp(15px, min(1.8vw, 2vh), 18px);
+}
+.paymentStory strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--sun);
+  font-size: 0.82em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.paymentStory span + span strong {
+  color: var(--aqua);
+}
+.paymentStory small {
+  grid-column: 1 / -1;
+  color: #d3e1e9;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 0.9em;
+}
+@media (max-width: 600px), (max-height: 480px) {
+  #cue .paymentStory {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .paymentStory small {
+    text-align: left;
+    text-wrap: pretty;
+  }
+}
+@media (max-height: 740px) {
+  #hud #cue:has(.paymentStory) h1 {
+    font-size: min(8.4vw, 32px);
+  }
+  #cue .paymentStory {
+    gap: 6px 16px;
+    font-size: 14px;
+    line-height: 1.18;
+  }
+  .paymentStory strong {
+    margin-bottom: 2px;
+  }
+}
+@media (max-height: 540px) {
+  #cue:has(.paymentStory) .movieTag {
+    display: none;
+  }
+  #hud #cue:has(.paymentStory) h1 {
+    font-size: 21px;
+  }
+  #cue .paymentStory {
+    font-size: 13px;
+    gap: 4px 16px;
+  }
+}
+#claimDesk {
+  align-self: center;
+  width: min(92vw, 58vh, 547px);
+  text-transform: uppercase;
+  text-align: center;
+  font-weight: 800;
+}
+.counter {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: repeating-linear-gradient(transparent 0 3px, #02171f50 3px 4px), #092c30;
+  border: 5px solid #273841;
+  outline: 2px solid #789394;
+  border-radius: 9px;
+  box-shadow:
+    inset 0 5px 8px #030b12c4,
+    0 7px #182832,
+    0 14px 13px #04101a85;
+  color: #96ffce;
+  padding: 0.6em 1em;
+  font-size: clamp(12px, 1.85vh, 16px);
+  text-shadow: 0 0 8px #65ffd05c;
+  letter-spacing: 0.06em;
+  text-align: left;
+}
+.counter small {
+  display: block;
+  font-size: 1em;
+  font-variant-numeric: tabular-nums;
+}
+.counter output {
+  font: 900 clamp(32px, min(10.4vw, 6.5vh), 57px)/1.1 var(--title);
+  letter-spacing: 0.02em;
+}
+.over .counter {
+  outline: 3px solid #ffce62;
+  background-color: #185048;
+}
+.slips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+  margin: clamp(24px, 5vh, 54px) auto 0;
+}
+.slips button {
+  --ink: #974c19;
+  --paper: #ffebba;
+  display: grid;
+  position: relative;
+  background: linear-gradient(transparent 66%, #0001 66.5%, transparent 70%), var(--paper);
+  color: #182737;
+  font-weight: 800;
+  padding: clamp(8px, 1.7vh, 16px) 3%;
+  gap: 0;
+  touch-action: none;
+  cursor: grab;
+  box-shadow: 0 9px 16px #040d1b82;
+  transform: rotate(-5deg);
+  font-size: clamp(14px, min(4.2vw, 2.5vh), 21px);
+  line-height: 1.04;
+}
+.slips button:nth-child(2) {
+  --paper: #c5e9fa;
+  --ink: #194683;
+  transform: rotate(1deg);
+}
+.slips button:nth-child(3) {
+  --paper: #ffc7a7;
+  --ink: #a13626;
+  transform: rotate(5deg);
+}
+.slips button.held,
+.slips button:hover {
+  color: var(--ink);
+  transform: translateY(-4px) scale(1.04);
+}
+.slips button.held {
+  z-index: 3;
+  cursor: grabbing;
+}
+.slips button:before {
+  content: '';
+  position: absolute;
+  inset: auto 0 -4px;
+  height: 5px;
+  background:
+    linear-gradient(135deg, var(--paper) 50%, transparent 51%) 0 0 / 9px 9px,
+    linear-gradient(-135deg, var(--paper) 50%, transparent 51%) 0 0 / 9px 9px;
+}
+.slips kbd {
+  justify-self: center;
+  color: var(--ink);
+  font: 800 0.75em/1.4 Barlow;
+  width: 1.6em;
+  border: 1.5px solid;
+  border-radius: 4px;
+}
+.slips span {
+  max-width: 5.2em;
+  align-self: center;
+  margin: 0.42em auto 0.62em;
+}
+.slips b {
+  border-top: 1px dashed var(--ink);
+  padding-top: 0.32em;
+  color: var(--ink);
+  font: 900 1.13em var(--title);
+}
+.slips button[aria-pressed='true'] kbd {
+  font-size: 0;
+  border: none;
+  width: auto;
+}
+.slips button[aria-pressed='true'] kbd:after {
+  content: '✓ ADDED';
+  white-space: nowrap;
+  font: 900 clamp(10px, 1.55vh, 15px)/1.65 Barlow;
+  color: #13674c;
+}
+.slips button[aria-pressed='true'] {
+  transform: rotate(0);
+  box-shadow: 0 3px 6px #04101a70;
+}
+#claimDesk .slips .currentSlip {
+  outline: 3px solid var(--sun);
+  outline-offset: 4px;
+}
+#claimDesk .slips button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+.verdict {
+  width: fit-content;
+  margin: auto;
+  padding: 0.89em 1.5em;
+  background: #f7ebd5;
+  color: #1a3141;
+  box-shadow: 0 8px 24px #10061666;
+  transform: rotate(-4deg);
+  font-size: clamp(14px, min(3.9vw, 2.6vh), 23px);
+  letter-spacing: 0.03em;
+}
+.verdict s {
+  display: block;
+  font: 900 1.48em var(--title);
+  margin: 0.15em auto 0.4em;
+}
+.verdict strong {
+  display: block;
+  font: italic 900 2.2em/1.08 var(--title);
+  color: #ae3825;
+  border: 0.09em double;
+  padding: 0 0.23em 0.07em;
+  transform: rotate(7deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .verdict strong {
+    animation: stampCost 0.4s cubic-bezier(0.4, 0, 0.7, 1.3) both;
+  }
+  @keyframes stampCost {
+    from {
+      opacity: 0;
+      transform: rotate(14deg) scale(1.8);
+    }
+  }
+}
+@media (max-height: 650px) {
+  #hud:is([data-scene='tally'], [data-scene='ecoruling']) {
+    padding-bottom: 12px;
+  }
+  #claimDesk {
+    width: min(88vw, 400px);
+  }
+  #claimDesk .slips .currentSlip {
+    outline-offset: 2px;
+  }
+  .slips button {
+    font-size: 15px;
+  }
+  .slips {
+    margin-top: 19px;
+  }
+  .slips span {
+    margin: 0.22em auto 0.36em;
+  }
+  .counter {
+    padding: 4px 10px;
+  }
+}
+@media (max-height: 480px) and (min-width: 530px) {
+  #hud:is([data-scene='tally'], [data-scene='ecoruling']) {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+    align-items: center;
+    padding-inline: 2.5%;
+    gap: 3%;
+  }
+  #claimDesk {
+    width: 100%;
+  }
+  #claimDesk .slips button {
+    font-size: clamp(12px, 2.25vw, 15px);
+  }
+  .episode #hud[data-scene='tally'] {
+    grid-template-columns: minmax(240px, 44fr) 56fr;
+    background: linear-gradient(90deg, #06112330 34%, #061123cd 48%, #061123e8);
+  }
+  #hud[data-scene='tally'] #cue p {
+    min-height: 4em;
+  }
+}
