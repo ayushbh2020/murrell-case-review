@@ -73,7 +73,8 @@ export function showGallery(root) {
     .join('')
   root.innerHTML = `
     <header class="galleryTop"><div class="cutName"><i></i>Paper Trails</div>${modeSwitch('story')}
-    ${phase ? '<button id="startOver" title="Reset Story Mode" aria-label="Reset Story Mode"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg><span>Start over</span></button>' : ''}</header>
+    <div class="galleryTools"><button id="sound" data-act="audio" type="button" aria-label="Play music"></button>
+    ${phase ? '<button id="startOver" title="Reset Story Mode" aria-label="Reset Story Mode"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg><span>Start over</span></button>' : ''}</div></header>
     <section class="feature">
       <div class="cover">${poster(id)}</div>
       <div class="featureCopy">

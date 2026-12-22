@@ -1,7 +1,6 @@
 import * as T from 'three'
 import { yard, walker } from './yard.js'
 import { filing, kitchen, cell } from './interludes.js'
-import { soundtrack } from './sound.js'
 import { highway } from './drive.js'
 import { airport, bookingDesk } from './epilogue.js'
 import { coast } from './keys.js'
@@ -120,7 +119,7 @@ function playback(phase) {
 function mixer(mask) {
   return `<div id="sampler">${['Drums', 'Bass', 'Synth'].map((v, i) => `<button data-cue="track${i}" aria-pressed="${!!(mask & (1 << i))}"><kbd>${i + 1}</kbd>${v}<i></i></button>`).join('')}</div>`
 }
-export function playChapter(route, data) {
+export function playChapter(route, data, sound) {
   document.body.classList.add('episode')
   document.title = 'Paper Trails · Story Mode'
   const save = episodeSave()
@@ -168,7 +167,6 @@ export function playChapter(route, data) {
     silenced = false,
     last = 0
   const sceneCache = new Map()
-  const sound = soundtrack()
   const games = activities(bar)
   const claim = claimDesk(bar, sound, reduce)
   const claimUrl = ecoBoomClaimUrl(data)
@@ -181,8 +179,7 @@ export function playChapter(route, data) {
     () => !paused && goal(),
     () => !paused && first && movable(phase) && current?.eyes,
   )
-  const cameraButton = $('[data-cue=camera]'),
-    soundButton = $('[data-cue=sound]')
+  const cameraButton = $('[data-cue=camera]')
   function stageSpace() {
     cam.clearViewOffset()
     if (phase !== 'closure' && (!gordonScenes[phase] || phase === 'restaurant')) return
@@ -222,12 +219,6 @@ export function playChapter(route, data) {
             ? 'Drag to look  ·  Tap to walk  ·  WASD'
             : 'Tap the ground or use WASD to walk'
     resize()
-  }
-  function updateSound() {
-    soundButton.innerHTML = icon(sound.enabled ? 'audio' : 'mute', 19)
-    const label = sound.enabled ? 'Mute sound (M)' : 'Enable sound (M)'
-    soundButton.setAttribute('aria-label', label)
-    soundButton.title = label
   }
   function paint() {
     const [index, when, title, caption, label] = beats[phase]
@@ -307,6 +298,7 @@ export function playChapter(route, data) {
     const prior = phase
     if (held) hold(false)
     phase = next
+    sound.scene(next)
     save(next, prior)
     elapsed = 0
     autoWalk = false
@@ -456,7 +448,6 @@ export function playChapter(route, data) {
     if (id === 'sound') {
       sound.toggle()
       if (held) sound.pause(true)
-      updateSound()
     }
     if (id === 'compare' && phase === 'kitchen') {
       silenced = !silenced
@@ -502,6 +493,7 @@ export function playChapter(route, data) {
     if (phase === 'intro' || phase === 'mix' || phase === 'set') {
       if (phase === 'intro' || !sound.layers) sound.setLayers(7)
       phase = 'edge'
+      sound.scene(phase)
       elapsed = 0
       if (first && preference === null && !park.eyes.lookedAround) {
         // Face the aisle alongside the mixer so walking forward clears the table.
@@ -636,7 +628,6 @@ export function playChapter(route, data) {
     elapsed += dt
     if (arrived) enter(floors[phase]?.next ?? (phase === 'back' ? 'arrival' : 'kitchen'))
   }
-  updateSound()
   enter(route)
   render.setAnimationLoop(frame)
 }

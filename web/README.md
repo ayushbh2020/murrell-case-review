@@ -4,6 +4,12 @@
 
 These are two separate GitHub Pages sites. Each uses its own index page and works without an API server. Progress stays in the player's browser.
 
+## Music
+
+Select **Music** in the episode gallery to hear the theme, or start an episode or Free Roam to play with music. On a direct link, tap the speaker or interact with the scene to start audio. Use the speaker to mute or restore sound. During episodes, **M** also toggles sound. In Free Roam, **M** opens the map. The browser remembers mute across visits.
+
+Five original themes play in the browser. The music softens while you read in Free Roam. At the Venice stage and desert party, the background score fades out so you hear the interactive mix on its own.
+
 ## Build and test
 
 Run these commands from the repository root with Node 22 and npm.

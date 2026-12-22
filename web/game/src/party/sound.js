@@ -1,4 +1,7 @@
-// All sounds are synthesized in the browser. The three parts share a beat clock.
+import { score, themeFor } from './score.js'
+
+// Use one context for the score, live DJ mixer and effects. Only the mixer is positional.
+const preference = 'paper-trails-muted'
 export function soundtrack() {
   let ctx,
     master,
@@ -6,6 +9,12 @@ export function soundtrack() {
     mix,
     pan,
     noise,
+    music,
+    scoreBus,
+    theme = null,
+    reading = false,
+    lastStep = 0,
+    changed = () => {},
     clock = 0,
     next = 0,
     step = 0,
@@ -13,10 +22,26 @@ export function soundtrack() {
     paused = false,
     layers = 0
   const beat = 0.5
+  try {
+    enabled = localStorage.getItem(preference) !== 'yes'
+  } catch {}
+  const Context = window.AudioContext || window.webkitAudioContext
+  function playback() {
+    if (!ctx) return
+    if (paused || document.hidden) ctx.suspend().catch(() => {})
+    else if (ctx.state !== 'running') ctx.resume().catch(() => {})
+  }
+  document.addEventListener('visibilitychange', playback)
+  window.addEventListener('pageshow', playback)
+  window.addEventListener('pagehide', () => ctx?.suspend().catch(() => {}))
   function connect() {
-    if (!enabled || !window.AudioContext) return
+    if (!enabled || !Context) return
     if (!ctx) {
-      ctx = new AudioContext()
+      try {
+        ctx = new Context()
+      } catch {
+        return
+      }
       master = ctx.createGain()
       master.gain.value = 0.44
       master.connect(ctx.destination)
@@ -29,10 +54,21 @@ export function soundtrack() {
       noise = ctx.createBuffer(1, ctx.sampleRate * 0.26, ctx.sampleRate)
       let samples = noise.getChannelData(0)
       for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1
+      scoreBus = ctx.createGain()
+      scoreBus.gain.value = reading ? 0.42 : 1
+      scoreBus.connect(master)
+      music = score(ctx, scoreBus, noise)
+      music.play(theme)
       next = clock = ctx.currentTime + 0.045
+      ctx.onstatechange = () => {
+        changed()
+        schedule()
+      }
       setInterval(schedule, 36)
+      changed()
+      schedule()
     }
-    if (ctx.state === 'suspended' && !paused) ctx.resume().catch(() => {})
+    if (!paused && !document.hidden && ctx.state !== 'running') playback()
   }
   function note(at, pitch, duration, level, type = 'sine', end = 0, out = mix) {
     const vol = ctx.createGain()
@@ -50,7 +86,9 @@ export function soundtrack() {
     osc.stop(at + duration + 0.01)
   }
   function schedule() {
-    if (!ctx || !layers || ctx.state !== 'running' || paused) return
+    if (!ctx || !enabled || ctx.state !== 'running' || paused || document.hidden) return
+    music.schedule()
+    if (!layers) return
     if (next < ctx.currentTime - 0.06) {
       step = Math.ceil(((ctx.currentTime - clock) * 4) / beat)
       next = clock + (step * beat) / 4
@@ -104,6 +142,35 @@ export function soundtrack() {
   }
   return {
     connect,
+    observe(fn) {
+      changed = fn
+      changed()
+    },
+    scene(id) {
+      theme = themeFor(id)
+      music?.play(theme)
+      schedule()
+    },
+    reading(open) {
+      reading = open
+      if (ctx) scoreBus.gain.setTargetAtTime(open ? 0.42 : 1, ctx.currentTime, 0.12)
+    },
+    page() {
+      if (!ctx || !enabled) return
+      note(ctx.currentTime, 493.88, 0.18, 0.12, 'sine', 0, master)
+      note(ctx.currentTime + 0.09, 739.99, 0.22, 0.09, 'sine', 0, master)
+    },
+    win() {
+      if (!ctx || !enabled) return
+      ;[392, 493.88, 587.33, 784].forEach((f, i) =>
+        note(ctx.currentTime + i * 0.12, f, 0.37, 0.14, 'sine', 0, master),
+      )
+    },
+    step(t) {
+      if (!ctx || !enabled || t - lastStep < 0.291) return
+      note(ctx.currentTime, 104, 0.115, 0.056, 'triangle', 0, master)
+      lastStep = t
+    },
     setLayers(n) {
       if (n && !layers && ctx) {
         clock = next = ctx.currentTime + 0.03
@@ -118,13 +185,21 @@ export function soundtrack() {
     get beat() {
       return ctx && layers && enabled ? Math.max(0, (ctx.currentTime - clock) / beat) : null
     },
+    get available() {
+      return !!Context
+    },
     get enabled() {
-      return enabled && !!window.AudioContext
+      return enabled && !!ctx && (ctx.state === 'running' || paused || document.hidden)
     },
     toggle() {
-      enabled = !enabled
+      enabled = !this.enabled
+      try {
+        localStorage.setItem(preference, enabled ? 'no' : 'yes')
+      } catch {}
       connect()
-      if (ctx) master.gain.setTargetAtTime(enabled ? 0.44 : 0, ctx.currentTime, 0.03)
+      if (ctx) master.gain.setTargetAtTime(enabled ? 0.44 : 0, ctx.currentTime, 0.02)
+      changed()
+      schedule()
     },
     ear(x, z, muffled, fade) {
       if (!ctx) return
@@ -135,8 +210,16 @@ export function soundtrack() {
         t,
         0.09,
       )
-      mix.gain.setTargetAtTime(fade * (muffled ? 0.42 : 1 / (1 + Math.max(0, r - 3) * 0.154)), t, 0.074)
-      pan.pan.setTargetAtTime(muffled ? -0.16 : Math.max(-0.68, Math.min(0.68, -x * 0.068)), t, 0.086)
+      mix.gain.setTargetAtTime(
+        fade * (muffled ? 0.42 : 1 / (1 + Math.max(0, r - 3) * 0.154)),
+        t,
+        0.074,
+      )
+      pan.pan.setTargetAtTime(
+        muffled ? -0.16 : Math.max(-0.68, Math.min(0.68, -x * 0.068)),
+        t,
+        0.086,
+      )
     },
     effect(name) {
       if (!ctx || !enabled) return
@@ -184,10 +267,7 @@ export function soundtrack() {
     },
     pause(value) {
       paused = value
-      if (ctx) {
-        if (value) ctx.suspend().catch(() => {})
-        else ctx.resume().catch(() => {})
-      }
+      playback()
     },
   }
 }

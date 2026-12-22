@@ -91,49 +91,6 @@ export function drawRadar(ctx, { pos, yaw, heading, route }, flags) {
   c.stroke()
   c.restore()
 }
-export function sound() {
-  let ctx,
-    enabled = false,
-    last = 0
-  function tone(freq, duration = 0.145, volume = 0.066, wait = 0, type = 'sine') {
-    if (!enabled) return
-    const t = ctx.currentTime + wait
-    const o = ctx.createOscillator(),
-      g = ctx.createGain()
-    o.type = type
-    o.frequency.value = freq
-    g.gain.setValueAtTime(0.0001, t)
-    g.gain.exponentialRampToValueAtTime(volume, t + 0.012)
-    g.gain.exponentialRampToValueAtTime(0.0001, t + duration)
-    o.connect(g)
-    g.connect(ctx.destination)
-    o.start(t)
-    o.stop(t + duration + 0.01)
-  }
-  return {
-    toggle() {
-      ctx ||= new AudioContext()
-      ctx.resume()
-      enabled = !enabled
-      tone(450)
-      tone(660, 0.18, 0.04, 0.095)
-      return enabled
-    },
-    page() {
-      tone(490)
-      tone(735, 0.19, 0.035, 0.09)
-    },
-    win() {
-      ;[392, 494, 587, 784].forEach((f, i) => tone(f, 0.32, 0.069, 0.12 * i))
-    },
-    step(t) {
-      if (t - last > 0.291) {
-        tone(104, 0.111, 0.027, 0, 'triangle')
-        last = t
-      }
-    },
-  }
-}
 export function createHud(ui, sites, seen, total, audio) {
   const count = (p) => p.rows.filter((r) => seen.has(r.id)).length
   let done = new Set(),

@@ -625,3 +625,19 @@ test('restarting the episodic story preserves the free roam casebook and any ear
     else delete globalThis.localStorage
   }
 })
+
+import { themeFor } from './src/party/score.js'
+test('the score gives the DJ mixer, kitchen comparison and solar stage the whole mix', () => {
+  for (const scene of [
+    'mix', 'set', 'edge', 'back', 'kitchen', 'arrival', 'refusal', 'volume',
+    'trespass', 'cuffs', 'arrest', 'sunlight', 'concert',
+  ]) assert.equal(themeFor(scene), null, scene)
+  for (const scene of ['intro', 'cell', 'afterShow']) assert.ok(themeFor(scene))
+})
+
+test('the score runs through a chapter and changes with the story', () => {
+  assert.equal(themeFor('story'), themeFor('town'))
+  assert.equal(themeFor('opening'), themeFor('april'))
+  assert.equal(themeFor('restaurant'), themeFor('sheriffVisit'))
+  assert.equal(new Set(['town', 'opening', 'keys', 'restaurant', 'closure'].map(themeFor)).size, 5)
+})

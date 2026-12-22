@@ -10,7 +10,8 @@ import { routeFor } from './modes.js'
 import { showGallery } from './gallery.js'
 import { digest } from './party/recaps.js'
 import { start } from './engine.js'
-import { createHud, sound, lotColors } from './hud.js'
+import { createHud, lotColors } from './hud.js'
+import { soundtrack } from './party/sound.js'
 import { icon } from './icons.js'
 import { drawMap } from './atlas.js'
 import { catalog, door, freeStart } from './places.js'
@@ -57,9 +58,35 @@ let engine,
   reverse = false,
   from = '',
   viewMode = 'book'
-const audio = sound()
-const params = new URLSearchParams(location.search)
-const screen = routeFor(params.get('play'))
+const audio = soundtrack()
+let screen = routeFor(new URLSearchParams(location.search).get('play'))
+
+function soundControl(btn, gallery = false) {
+  if (!audio.available) {
+    btn.hidden = true
+    return
+  }
+  audio.observe(() => {
+    const playing = audio.enabled
+    const verb = playing ? 'Mute' : gallery ? 'Play' : 'Enable'
+    btn.title = verb + (gallery ? ' music' : screen === 'town' ? ' sound' : ' sound (M)')
+    btn.setAttribute('aria-label', btn.title)
+    btn.setAttribute('aria-pressed', String(playing))
+    btn.innerHTML = gallery
+      ? '<i class="levels" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Music</span>'
+      : icon(playing ? 'audio' : 'mute', 19)
+  })
+}
+
+// Direct links need a local gesture. Leave the speaker button itself in charge of toggling.
+function unlock(e) {
+  if (screen === 'story' || audio.enabled || e.metaKey || e.ctrlKey || e.altKey) return
+  if (e.target.closest?.('#sound,[data-cue=sound]') || e.code === 'KeyM') return
+  audio.connect()
+}
+document.addEventListener('pointerdown', unlock, true)
+document.addEventListener('pointerup', unlock, true)
+document.addEventListener('keydown', unlock, true)
 const count = (p) => p.rows.filter((r) => seen.has(r.id)).length
 const nextAt = (p) => p.rows.find((r) => !seen.has(r.id)) || p.rows[0]
 const btn = (action, html, cls = '', props = '') =>
@@ -74,9 +101,7 @@ const tag = (i) => String(i + 1).padStart(2, '0')
 const label = (r) => esc(headlines[r.id] || r.title)
 const placeTag = (p) =>
   '<span class="placeNo" style="--tint:' + lotColors[p.style] + '">' + tag(p.i) + '</span>'
-const fileUrl = (file) =>
-  data.base +
-  file.split('/').map(encodeURIComponent).join('/')
+const fileUrl = (file) => data.base + file.split('/').map(encodeURIComponent).join('/')
 function docket(r) {
   if (!r.docket?.length) return ''
   return `<details class="recordLog"><summary>View docket · ${r.docket.length} entries</summary>
@@ -103,11 +128,15 @@ function docket(r) {
    .join('')}</details>`
 }
 const tick = (r) =>
-  seen.has(r.id) ? '<span class="read">' + icon('tick', 15) + '</span>' : '<span class="unread"></span>'
-const tab = (act, title, on, props = '') => btn(act, title, 'tab', 'aria-pressed="' + on + '" ' + props)
+  seen.has(r.id)
+    ? '<span class="read">' + icon('tick', 15) + '</span>'
+    : '<span class="unread"></span>'
+const tab = (act, title, on, props = '') =>
+  btn(act, title, 'tab', 'aria-pressed="' + on + '" ' + props)
 function overlay(name, inner, site = null) {
   mode = name
   engine?.setPaused(true, site)
+  audio.reading(true)
   panel.hidden = false
   panel.innerHTML = inner
   $('#play').inert = true
@@ -123,6 +152,7 @@ function close() {
   panel.innerHTML = ''
   $('#play').inert = false
   engine?.setPaused(false)
+  audio.reading(false)
   if (!engine) openBook()
 }
 function note(r) {
@@ -306,7 +336,8 @@ function openBook(which = 'book') {
 }
 function list() {
   const found = cases.filter((r) => {
-    if ((category === 'new' && seen.has(r.id)) || (category === 'seen' && !seen.has(r.id))) return false
+    if ((category === 'new' && seen.has(r.id)) || (category === 'seen' && !seen.has(r.id)))
+      return false
     if (
       !['all', 'new', 'seen'].includes(category) &&
       (r.role === 'business' ? 'against' : r.role) !== category
@@ -459,9 +490,7 @@ function action(btn) {
     storyTab = act
     renderCase()
   } else if (act === 'audio') {
-    const on = audio.toggle()
-    btn.setAttribute('aria-pressed', on)
-    btn.innerHTML = icon(on ? 'audio' : 'mute')
+    audio.toggle()
   }
 }
 document.addEventListener('click', (e) => {
@@ -492,14 +521,50 @@ async function boot() {
       '600 16px Barlow',
     ].map((font) => document.fonts.load(font)),
   )
-  if (screen === 'story') {
-    showGallery($('#play'))
-    $('#loading').remove()
-    return
+  if (screen !== 'story') return launch()
+  const root = $('#play')
+  const stage = Array.from(root.children)
+  const loading = $('#loading')
+  showGallery(root)
+  loading.remove()
+  audio.scene('story')
+  soundControl($('#sound'), true)
+
+  // Keep the same AudioContext when a player starts an episode or walks into town.
+  // Modified clicks and deep links still use normal browser navigation.
+  function start(e) {
+    const link = e.target.closest('a[href^="?play="]')
+    if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+      return
+    const next = routeFor(new URL(link.href).searchParams.get('play'))
+    if (next === 'story') return
+    try {
+      history.pushState(null, '', link.href)
+    } catch {
+      return
+    }
+    e.preventDefault()
+    root.removeEventListener('click', start)
+    const route = location.search
+    addEventListener('popstate', () => {
+      if (location.search !== route) location.reload()
+    })
+    screen = next
+    audio.scene(next)
+    audio.connect()
+    document.body.classList.remove('browse')
+    root.replaceChildren(...stage)
+    document.body.append(loading)
+    launch()
   }
+  root.addEventListener('click', start)
+}
+
+function launch() {
   if (screen !== 'town') {
     try {
-      playChapter(screen, data)
+      playChapter(screen, data, audio)
+      soundControl($('[data-cue=sound]'))
       $('#loading').remove()
       return
     } catch (e) {
@@ -509,6 +574,7 @@ async function boot() {
       return
     }
   }
+  audio.scene('town')
   document.title = 'Paper Trails · Free Roam'
   hud = createHud(
     {
@@ -521,6 +587,7 @@ async function boot() {
     cases.length,
     audio,
   )
+  soundControl($('#sound'))
   try {
     engine = start($('#world'), {
       enter,
@@ -529,7 +596,8 @@ async function boot() {
       },
     })
     engine.setVisited(hud.update())
-    const returning = cases.find((r) => r.id === params.get('case'))
+    const caseId = new URLSearchParams(location.search).get('case')
+    const returning = cases.find((r) => r.id === caseId)
     if (returning) openCase(returning.i, '', true)
   } catch (e) {
     console.error(e)
