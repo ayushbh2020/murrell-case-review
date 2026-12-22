@@ -324,7 +324,7 @@ test('the EcoBoom workbench opens Jeff’s handwritten breakdown on the court co
   assert.match(decodeURIComponent(url), /SCMB2400160 - Plaintiff claim - public preview pp 1-2 of 6\.pdf#page=2$/)
   assert.equal(ecoBoomClaimUrl({ rows: [] }), null)
   assert.equal(claimedCents(new Set([1])), 236900)
-  assert.match(digest({ id: 'SCMB2400160' }), /2,369 PayPal payment.*Jeff says/)
+  assert.match(digest({ id: 'SCMB2400160' }), /tried to get \$2,369 back through PayPal.*Jeff says/)
 })
 test('the three EcoBoom amounts match the claim in any order without counting a slip twice', () => {
   const items = new Set()

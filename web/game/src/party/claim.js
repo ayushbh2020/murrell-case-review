@@ -7,11 +7,10 @@ const charges = [
     'Jeff says Friends of Tzedek still owes EcoBoom $2,133.13 on its original bill.',
   ],
   [
-    'PayPal dispute',
+    'PayPal refund request',
     236900,
-    'What’s a PayPal dispute?',
-    'Jeff says someone challenged a $2,369 PayPal payment over work EcoBoom never promised. He included that amount in his lawsuit against Friends of Tzedek.',
-    'You tell PayPal, “I paid for music and lights. The DJ brought no lights. I want a refund.” The DJ says, “We only agreed on music.”',
+    'The refund request',
+    'Someone tried to get $2,369 back through PayPal. Jeff says the work they wanted was never part of the deal.',
   ],
   [
     'Equipment repair',
@@ -46,20 +45,10 @@ export function claimDesk(bar, sound, reduce) {
       b.classList.toggle('currentSlip', i === index)
     }
     const complete = selected.size === charges.length
-    const [, , title, explanation, example] = charges[index] ?? []
+    const [, , title, explanation] = charges[index] ?? []
     bar.querySelector('#cue h1').textContent = title ?? 'Three parts of the claim'
-    const caption = bar.querySelector('#cue p')
-    caption.classList.toggle('paymentStory', Boolean(example))
-    if (example) {
-      caption.innerHTML = `
-        <span><strong>Made-up example</strong>${example}</span>
-        <span><strong>Jeff’s case</strong>${explanation}</span>
-        <small>We don’t know what the service was or if PayPal issued a refund.</small>`
-    } else {
-      caption.textContent =
-        explanation ??
-        'Jeff adds a disputed $2,369 PayPal payment and $2,700 in repairs to the $2,133.13 bill. Tap any slip to hear his side.'
-    }
+    bar.querySelector('#cue p').textContent =
+      explanation ?? 'Jeff included the unpaid bill, the PayPal refund request and repairs. Tap a slip for details.'
     if (complete) {
       const next = bar.querySelector('[data-cue=advance]')
       next.firstChild.textContent = next.title = 'Go to court'
