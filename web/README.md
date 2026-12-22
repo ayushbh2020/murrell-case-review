@@ -25,7 +25,7 @@ node web/check.mjs
 
 ## Update case summaries and links
 
-The reviewed snapshot in `web/records.json` contains the game and timeline summaries, along with references to existing public records. Both views cover 71 cases. The game reflects follow-up research on two Los Angeles eviction cases that the timeline still groups under unclear roles. The Florida and Isenberg cases have summaries only. Some records are name matches, and the illustrated scenes are interpretations.
+The reviewed snapshot in `web/records.json` contains the game and timeline summaries, along with references to existing public records. Both views cover 71 cases. Both include the two West Los Angeles cases filed by R.W. Selby & Company against Murrell. Only the Long Beach entry (12Z00872) lacks a confirmed role. The Florida and Isenberg cases have summaries only. Some records are name matches, and the illustrated scenes are interpretations.
 
 To refresh the snapshot, supply both local HTML exports and a full commit ID already published in this repository.
 

@@ -32,16 +32,22 @@ test('all three Focus cases count once in the civil total and retain their named
   const focus = civil.filter((r) => r.role === 'business')
   assert.equal(focus.length, 3)
   assert.ok(focus.every((r) => r.side === 'against' && r.title.includes('Focus Entertainment')))
-  assert.equal(civil.length, 60)
-  assert.equal(civil.filter((r) => r.side === 'against').length, 37)
+  assert.equal(civil.length, 62)
+  assert.equal(civil.filter((r) => r.side === 'against').length, 39)
   assert.equal(civil.filter((r) => r.side === 'by').length, 23)
+})
+test('both 2002 Selby cases count as filings against Murrell and stay separate', () => {
+  const selby = civil.filter((r) => r.group === 'R W Selby')
+  assert.deepEqual(selby.map((r) => r.id), ['02X01482', '02X01733'])
+  assert.ok(selby.every((r) => r.side === 'against' && r.title.includes('Selby')))
+  assert.deepEqual(cases.filter((r) => r.side === 'unknown').map((r) => r.id), ['12Z00872'])
 })
 test('civil comparisons use filing year, not outcome year', () => {
   const counts = (start, end) =>
     layers.civil.map(
       (k) => civil.filter((r) => r.side === k && year(r) >= start && year(r) <= end).length,
     )
-  assert.deepEqual(counts(1993, 2015), [1, 23])
+  assert.deepEqual(counts(1993, 2015), [1, 25])
   assert.deepEqual(counts(2016, 2026), [22, 14])
   assert.deepEqual(civil.filter((r) => r.group === 'Gordon').map(year), [2022, 2023])
 })
