@@ -20,6 +20,7 @@ entrances.set('tally', 'tally')
 entrances.set('returning', 'returning')
 entrances.set('desert', 'intro')
 entrances.set('gordon', 'restaurant')
+entrances.set('gordon-hearing', 'courthouseCheck')
 entrances.set('sheriff', 'sheriffVisit')
 // A direct link to the return party starts at the fence with a walk to the booth.
 entrances.set('back', 'back')

@@ -41,11 +41,11 @@ const topics = {
   hearing: {
     label: 'Hearings',
     intro:
-      'A different person reports delivering two new orders in November 2024. Gordon and Jeff appear in December. The next time, only Gordon comes.',
+      'The court set January 13 for Jeff to ask how Gordon could pay. Gordon brought a cashier’s check. Jeff didn’t show up.',
     files: [
       [
         'January 13, 2025',
-        'Gordon says he brought a check. At about 1m 48s the commissioner corrects what he said about the second case.',
+        'Listen at 1m 48s. The commissioner says “dismissed as well,” then corrects himself. Gordon thought both cases were over.',
         'Hearing recording.mov',
       ],
       [
@@ -59,7 +59,7 @@ const topics = {
     label: 'Deputy',
     caseIndex: 0, // Both records are in the restaurant case.
     intro:
-      'The deputy brought Gordon a new court date. This visit doesn’t tell us whether he received the original trial papers three years earlier.',
+      'On March 16 a deputy delivered an order to come back to court. The restaurant says deputies returned for cash on March 26. The sheriff’s office reported collecting $0.',
     files: [
       [
         'March 16 · 4:06 pm',
@@ -96,10 +96,10 @@ const topics = {
   },
 }
 export function topicFor(phase) {
-  if (phase === 'sheriffVisit') return 'visit'
+  if (phase === 'sheriffVisit' || phase === 'staffCall') return 'visit'
   if (phase === 'overlap') return 'work'
   if (['restaurant', 'handoff', 'vacant', 'delivery', 'secondAward'].includes(phase)) return 'papers'
-  return ['newOrders', 'courthouseCheck'].includes(phase) ? 'hearing' : 'result'
+  return ['newOrders', 'returnDate', 'courthouseCheck'].includes(phase) ? 'hearing' : 'result'
 }
 export function comparison(data, topic) {
   const file = (i, part, page) => {

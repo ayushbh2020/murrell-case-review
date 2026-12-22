@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { box, node, sign } from '../craft.js'
+import { person } from '../street.js'
 import { light, strip, wash, framingDistance } from './props.js'
 import { patio } from './restaurant.js'
 import { deputy } from './stage.js'
@@ -26,6 +27,19 @@ export function gordonVisit() {
   scene.fog = new T.FogExp2(0xf8ba8e, 0.021)
   wash(scene, 0xfff3e4, 0xffc1a5, 0xffdb9e, -7, 5, 4, 1.86, 1.43)
   patio(scene)
+  // Two diners at each of the tables beside the path to the counter.
+  for (const side of [-1, 1]) {
+    for (const seat of [-1, 1]) {
+      const guest = person(scene, 4.5 * side, -0.2 + 1.58 * seat)
+      guest.root.rotation.y = seat > 0 ? Math.PI : 0
+      guest.root.scale.setScalar(1.04)
+      guest.torso.rotation.y = side * seat * 0.32
+      for (const { arm, leg } of guest.limbs) {
+        arm.rotation.x = -1.44
+        leg.rotation.x = -1.57
+      }
+    }
+  }
   light(scene, 0xffc77f, 0.4, 3.4, 0.2, 5, 5)
   const officer = deputy(scene)
   const gordon = gordonActor(scene, 0.89, 2)
@@ -63,11 +77,11 @@ export function gordonVisit() {
       sheet.position.z += 0.087
       sheet.rotation.set(-0.18 - 0.46 * read, 0.13 - 0.31 * read, -0.15 + 0.17 * reach + 0.14 * read)
 
-      const close = smoothstep(time, 0.45, 4)
-      const width = lerp(6.3, 3.62, close)
-      const height = lerp(5.62, 2.96, close)
+      const close = smoothstep(time, 1.35, 4.18)
+      const width = lerp(11.5, 3.62, close)
+      const height = lerp(6, 2.96, close)
       const d = framingDistance(cam, width, height, room)
-      const x = lerp(-0.79, 0, close) + 0.24 * read
+      const x = lerp(-0.15, 0, close) + 0.24 * read
       const lift = smoothstep(0.77 - aspect, 0, 0.37) * close
       cam.position.set(x + 0.52 - 0.83 * close, 2.09 + 0.12 * d + 0.88 * lift, d + 2.25)
       cam.lookAt(x, lerp(2.27, 1.39, close), 2.24)

@@ -39,13 +39,23 @@ export function gordonCourt() {
       const time = reduce ? 3 : t
       const hearing = phase === 'courthouseCheck',
         signed = phase === 'agreement'
-      jeff.root.visible = !hearing
-      gordon.root.visible = hearing || signed || phase === 'newOrders'
+      // The December minutes don't place the two men side by side in the room.
+      const scheduling = phase === 'returnDate'
+      jeff.root.visible = !hearing && !scheduling
+      gordon.root.visible = hearing || signed
+      labels[0].visible = !scheduling
       labels[1].visible = phase === 'vacant'
-      labels[2].visible = !labels[1].visible
+      labels[2].visible = !scheduling && !labels[1].visible
       deal.visible = signed
       check.visible = hearing
       for (const actor of [jeff, gordon, judge]) actor.walk(0, 0, time)
+      if (scheduling) {
+        const pull = reduce ? 0 : 0.52 * (1 - T.MathUtils.smoothstep(time, 0, 6))
+        const d = Math.min(4.6, framingDistance(cam, 2.9 * Math.min(aspect, 1), 2.15, room))
+        cam.position.set(-0.57 - pull, 2.14, -5.38 + d + pull)
+        cam.lookAt(0, 2.06, -5.38)
+        return
+      }
       const rise = T.MathUtils.smoothstep(time, 0.6, 1.6)
       const speaker = hearing ? gordon : jeff
       const arm = speaker.limbs[hearing ? 1 : 0].arm
@@ -164,6 +174,39 @@ function deliveryForm(scene, first) {
   )
   return { group, parts: [paper], marks: [], mark }
 }
+function restaurantCall(scene) {
+  const group = node(scene)
+  const phone = node(group)
+  phone.rotation.z = -0.09
+  box(phone, 0x12212b, 0, 0, 0, 1.55, 3.02, 0.16)
+  strip(phone, 0x183344, 0, 0, 0.09, 1.46, 2.89, 0.03)
+  strip(phone, 0x071322, 0, 1.35, 0.11, 0.38, 0.058, 0.01)
+  sign(phone, 'INCOMING CALL', 0, 0.98, 0.11, 0.91, 0.15, '#183344', '#7ce5c4')
+  sign(phone, 'KITCHEN IN', 0, 0.43, 0.11, 1.23, 0.28)
+  sign(phone, 'THE DESERT', 0, 0.14, 0.11, 1.23, 0.28)
+  const ring = node(phone, 0, -0.81, 0.12)
+  const disc = (parent, r, z, color) => {
+    const face = new T.Mesh(new T.CircleGeometry(r, 40), new T.MeshBasicMaterial({ color }))
+    face.position.z = z
+    parent.add(face)
+  }
+  disc(ring, 0.34, 0, 0x1e6765)
+  const receiver = node(phone, 0, -0.81, 0.15)
+  disc(receiver, 0.28, -0.02, 0x15b77e)
+  receiver.rotation.z = -0.78
+  strip(receiver, 0xffffff, 0, -0.035, 0, 0.34, 0.067, 0.01)
+  for (const s of [-1, 1]) strip(receiver, 0xffffff, s * 0.131, 0.02, 0, 0.091, 0.11, 0.012)
+  return {
+    group,
+    parts: [],
+    marks: [],
+    animate(time, reduce) {
+      const pulse = reduce ? 0 : Math.sin(time * 4) ** 4
+      ring.scale.setScalar(1 + 0.3 * pulse)
+      phone.position.x = 0.021 * pulse * Math.sin(time * 51)
+    },
+  }
+}
 function documents(scene) {
   const stack = {}
   const pages = {
@@ -178,6 +221,16 @@ function documents(scene) {
       ],
     ],
 
+    newOrders: [
+      [
+        ['AWARDED TO JEFF', '$5,650'],
+        ['COURT DATE', 'DEC 30, 2024'],
+      ],
+      [
+        ['AWARDED TO JEFF', '$6,160'],
+        ['COURT DATE', 'DEC 30, 2024'],
+      ],
+    ],
     settled: [
       [
         ['CHECK', '$5,650'],
@@ -199,6 +252,9 @@ function documents(scene) {
         box(p, 0x298073, i ? 0 : 0.078, -0.942, 0.032, i ? 1.92 : 1.764, 0.124, 0.008)
       }
     }
+    if (key === 'newOrders') {
+      for (const sheet of [left, right]) label(sheet, 'ORDER TO APPEAR', 0, -0.95, 1.85, 0.25)
+    }
     stack[key] = {
       group: pair,
       parts: [left, right],
@@ -207,6 +263,7 @@ function documents(scene) {
   }
   stack.handoff = deliveryForm(scene, true)
   stack.delivery = deliveryForm(scene, false)
+  stack.staffCall = restaurantCall(scene)
   const g = node(scene)
   const slip = node(g, 0, 0, 0.035)
   slip.rotation.z = 0.069
@@ -272,7 +329,8 @@ export function gordonDesk() {
     frame(t, reduce, cam, aspect, beat, { phase, room }) {
       const time = reduce ? 4 : t
       for (const [name, stack] of Object.entries(desk)) stack.group.visible = phase === name
-      const { parts, marks, mark } = desk[phase]
+      const { parts, marks, mark, animate } = desk[phase]
+      animate?.(time, reduce)
       if (mark) mark.scale.setScalar(T.MathUtils.smoothstep(time, 0.84, 1.24))
       parts.forEach((card, i) => {
         const tween = 1 - T.MathUtils.smoothstep(time, i * 0.15, 0.58 + i * 0.15)
@@ -284,7 +342,7 @@ export function gordonDesk() {
         mark.visible = k > 0
         mark.scale.setScalar(1 + 0.27 * (1 - k))
       })
-      const d = framingDistance(cam, 5.62, 3.47, room)
+      const d = framingDistance(cam, phase === 'staffCall' ? 2.35 : 5.62, 3.47, room)
       cam.position.set(0, -0.53, d + (reduce ? 0 : 0.52 * Math.exp(-time * 0.88)))
       cam.lookAt(0, 0, 0)
     },

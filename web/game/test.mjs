@@ -406,8 +406,10 @@ test('both lawsuits lead to one restaurant episode and the two original deliveri
     'delivery',
     'secondAward',
     'newOrders',
+    'returnDate',
     'courthouseCheck',
     'sheriffVisit',
+    'staffCall',
     'paidCheck',
     'agreement',
   ])
@@ -416,10 +418,20 @@ test('both lawsuits lead to one restaurant episode and the two original deliveri
     assert.ok(gordonTimes[k] >= 8)
   }
   for (const id of Object.keys(gordonScenes)) assert.equal(beats[id][0], beats.restaurant[0])
-  assert.match(beats.courthouseCheck[3], /Both awards still stand/)
+  assert.equal(routeFor('gordon-hearing'), 'courthouseCheck')
+  assert.match(beats.newOrders[1], /November 16, 2024/)
+  assert.match(beats.returnDate[1], /December 30, 2024/)
+  assert.match(beats.returnDate[3], /January 13.*financial records/)
+  assert.doesNotMatch(beats.returnDate[3], /Jeff|both show up/)
+  assert.match(beats.courthouseCheck[1], /January 13, 2025/)
+  assert.match(beats.courthouseCheck[2], /Gordon thinks it’s over/)
+  assert.match(beats.courthouseCheck[3], /check.*Jeff doesn’t show.*dismissed.*Only the hearings/)
+  assert.match(beats.sheriffVisit[2], /14 months later/)
   assert.equal(entrances.get('sheriff'), 'sheriffVisit')
   assert.match(beats.sheriffVisit[1], /March 16, 2026.*4:06/)
-  assert.match(beats.sheriffVisit[3], /deputy hands Gordon.*April 27/)
+  assert.match(beats.sheriffVisit[3], /deputy hands Gordon.*diners at Kitchen in the Desert.*April 27.*pay Jeff/)
+  assert.match(beats.staffCall[1], /March 26, 2026/)
+  assert.match(beats.staffCall[3], /staff call.*cash from the register/)
   assert.match(beats.paidCheck[2], /5,650/)
   assert.match(beats.paidCheck[3], /check dated May 1.*Jeff Murrell/)
   for (const key of ['paidCheck', 'agreement', 'settled'])
@@ -431,7 +443,9 @@ test('the comparison opens both delivery forms and connects back to the manuscri
   assert.equal(topicFor('restaurant'), 'papers')
   const tabs = new Set(Object.keys(gordonScenes).map(topicFor))
   assert.equal(tabs.size, 5)
+  assert.equal(topicFor('returnDate'), 'hearing')
   assert.equal(topicFor('sheriffVisit'), 'visit')
+  assert.equal(topicFor('staffCall'), 'visit')
   assert.equal(topicFor('paidCheck'), 'result')
   for (const tab of tabs) {
     const view = comparison({ ...source, base: '/records/' }, tab)

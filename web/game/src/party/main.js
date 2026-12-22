@@ -47,9 +47,11 @@ const cutscenes = {
   overlap: gordonDesk,
   delivery: gordonDesk,
   secondAward: gordonCourt,
-  newOrders: gordonCourt,
+  newOrders: gordonDesk,
+  returnDate: gordonCourt,
   courthouseCheck: gordonCourt,
   sheriffVisit: gordonVisit,
+  staffCall: gordonDesk,
   paidCheck: gordonDesk,
   agreement: gordonCourt,
   settled: gordonDesk,
@@ -307,7 +309,8 @@ export function playChapter(route, data, sound) {
     claim.enter(next)
     if (next === 'closure') sound.effect('ending')
     if (['ecoruling', 'vacant', 'secondAward', 'agreement'].includes(next)) sound.effect('stamp')
-    if (['handoff', 'paidCheck', 'delivery', 'overlap', 'settled'].includes(next)) sound.effect('paper')
+    if (['handoff', 'paidCheck', 'delivery', 'overlap', 'newOrders', 'settled'].includes(next))
+      sound.effect('paper')
     const make = cutscenes[next]
     if (make) {
       if (!sceneCache.has(make)) sceneCache.set(make, make())
