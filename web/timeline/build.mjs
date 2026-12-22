@@ -25,8 +25,9 @@ const result = await build({
   loader: { '.svg': 'dataurl', '.png': 'dataurl' },
 })
 const asset = (ext) => result.outputFiles.find((f) => f.path.endsWith(ext)).text
+const icon = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect width="36" height="36" rx="7" fill="#0b1622"/><g transform="translate(18 18) skewY(-15)" stroke-width="4" stroke-linecap="round"><path stroke="#45decc" d="M-12 -4v8M-6 -8v16M0 -12v24"/><path stroke="#ff996d" d="M6 -6v12M12 -3v6"/></g></svg>')
 const page =
-  '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Murrell through time · Court records</title><style>' +
+  '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,' + icon + '"><title>Murrell through time · Court records</title><style>' +
   asset('.css') +
   '</style></head><body><div id="root"></div><script>window.records=' +
   payload({ cases, geography, base }) +

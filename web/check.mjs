@@ -12,7 +12,8 @@ const files = new Set(execFileSync('git', ['ls-tree', '-rz', '--name-only', revi
 }).split('\0').filter(Boolean))
 const game = readRecords()
 const timeline = readRecords('cases')
-assert.deepEqual(new Set(game.rows.map(r => r.id)), new Set(timeline.rows.map(r => r.id)))
+const roles = rows => new Map(rows.map(r => [r.id, r.role]))
+assert.deepEqual(roles(game.rows), roles(timeline.rows), 'Check the case IDs and filing roles in both apps')
 const urls = new Set([...game.library, ...game.rows.flatMap(r => r.files), ...timeline.rows.flatMap(r => r.files)])
 for (const path of urls) assert.ok(files.has(path), 'Missing public file ' + path)
 for (const [, , href] of sources(game)) {
